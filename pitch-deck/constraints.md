@@ -32,9 +32,8 @@ Die Rechtslage gilt für **Österreich**. Ich bin kein Jurist, die Quellen sollt
 ## Zeit, Wissen und Zugriff
 
 - **Zeit:**
-  - Verfügbare Zeit pro Woche: [eintragen]
-  - Abgabetermin: [eintragen]
-- **Wissen:**
+  - Verfügbare Zeit pro Woche: [2-3 Stunden]
+- **Wissen:** 
   - Ich lerne noch Markdown, Git und GitHub Pages.
   - Das Werkzeug (JavaScript, Verschlüsselung) ist anspruchsvoller. Ich kann es nicht als geprüftes Sicherheitsprodukt anbieten.
 - **Technik:**
