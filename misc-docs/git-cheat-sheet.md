@@ -3,7 +3,7 @@
 ## git clone
 git clone kopiert ein Repository von GitHub auf meinen Rechner. Dabei entsteht ein neuer Ordner mit allen Dateien und der Verbindung zu GitHub (versteckter Ordner .git).
 Beispiel:
-git clone https://github.com/zamaniszade/okan-zaman-personal-info.git
+git clone https://github.com/zamaniszade/xxxxn-personal-info.git
 Danach: cd xxx-xxx-personal-info
 
 ## git status
