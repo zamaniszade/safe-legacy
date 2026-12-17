@@ -64,3 +64,37 @@ Wenn nichts Neues da ist: "Already up to date."
 git add index.html
 git commit -m "Add personal information page"
 git push
+
+## git remote add origin
+
+git remote add origin https://github.com/benutzername/projekt.git
+git remote add: Legt eine neue Remote-Verbindung an.
+
+origin: Der Name (Kurzform/Alias) für dieses Remote-Repository. origin ist kein magisches Schlüsselwort von Git, sondern die weltweite Standard-Konvention für das Haupt-Remote (ähnlich wie main beim Branch). Du könntest es theoretisch auch upstream oder github nennen.
+
+<URL>: Die Adresse zum Ziel-Repository (entweder per HTTPS oder SSH, z. B. git@github.com:benutzername/projekt.git).
+
+## git remote get-url origin
+Der Befehl ändert nichts an deinem Repository – er liest nur die gespeicherte Adresse aus (z. B. ob du gerade über HTTPS oder SSH angebunden bist).
+
+Je nachdem, wie man das Remote eingerichtet hast, bekommst man etwa eine dieser Zeilen zurück:
+
+HTTPS: [https://github.com/benutzername/projekt.git](https://github.com/benutzername/projekt.git)
+
+SSH: git@github.com:benutzername/projekt.git
+
+# Nützliche Ergänzungen
+URL für push statt fetch prüfen: Standardmäßig zeigt get-url die fetch-URL an. Mit der Option --push prüfst du gezielt die Push-Adresse (hilfreich bei getrennten Fetch-/Push-URLs):
+
+## git remote get-url --push origin
+Alle Remotes samt URLs auf einen Blick:
+
+
+## git remote -v
+URL nachträglich ändern: Wenn die Adresse falsch ist oder du von HTTPS auf SSH wechseln möchtest:
+
+## git remote set-url origin <neue-URL>
+
+### Mögliche Fehlermeldung
+error: No such remote 'origin': Es existiert kein Remote mit dem Namen origin. Mit git remote siehst du, ob anders benannte Remotes vorhanden sind, oder du legst origin mit git remote add origin <URL> neu an.
+
