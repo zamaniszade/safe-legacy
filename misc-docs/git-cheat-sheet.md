@@ -74,27 +74,90 @@ origin: Der Name (Kurzform/Alias) für dieses Remote-Repository. origin ist kein
 
 <URL>: Die Adresse zum Ziel-Repository (entweder per HTTPS oder SSH, z. B. git@github.com:benutzername/projekt.git).
 
-## git remote get-url origin
-Der Befehl ändert nichts an deinem Repository – er liest nur die gespeicherte Adresse aus (z. B. ob du gerade über HTTPS oder SSH angebunden bist).
+```markdown
+# Git-Grundbefehle: Remotes, Branches & Synchronisation
 
-Je nachdem, wie man das Remote eingerichtet hast, bekommst man etwa eine dieser Zeilen zurück:
+Eine objektive Übersicht der wichtigsten Befehle zur Verbindung und Synchronisation eines lokalen Git-Repositories mit einem Remote-Repository.
 
-HTTPS: [https://github.com/benutzername/projekt.git](https://github.com/benutzername/projekt.git)
+---
 
-SSH: git@github.com:benutzername/projekt.git
+## 1. `git remote add origin <URL>`
 
-# Nützliche Ergänzungen
-URL für push statt fetch prüfen: Standardmäßig zeigt get-url die fetch-URL an. Mit der Option --push prüfst du gezielt die Push-Adresse (hilfreich bei getrennten Fetch-/Push-URLs):
+Verknüpft das lokale Git-Repository mit einem Remote-Repository (z. B. auf GitHub, GitLab oder einem eigenen Server) und speichert diese Adresse unter dem Namen `origin`.
 
-## git remote get-url --push origin
-Alle Remotes samt URLs auf einen Blick:
+* **Wirkung:** Es wird lediglich ein Eintrag in der lokalen Konfiguration (`.git/config`) angelegt. Es werden noch keine Daten hochgeladen und keine Commits verändert.
+* **`origin`:** Standardbezeichnung für das primäre Remote-Repository. Der Name ist frei wählbar, aber weltweite Konvention.
+* **`<URL>`:** Zieladresse per HTTPS (z. B. `https://github.com/org/repo.git`) oder SSH (z. B. `git@github.com:org/repo.git`).
+
+```bash
+git remote add origin [https://github.com/org/repo.git](https://github.com/org/repo.git)
+
+```
+
+---
+
+## 2. `git remote get-url origin`
+
+Gibt die aktuell gespeicherte URL des Remotes `origin` aus.
+
+* **Wirkung:** Rein lesender Zugriff auf die Konfiguration; der Repository-Zustand bleibt unverändert.
+* **Standardverhalten:** Zeigt standardmäßig die `fetch`-URL an. Mit der Option `--push` lässt sich gezielt die Push-URL abfragen (`git remote get-url --push origin`).
+
+```bash
+git remote get-url origin
+
+```
+
+---
+
+## 3. `git branch -M main` und `git push -u origin main`
+
+* **`git branch -M main`:** Benennt den aktuellen lokalen Branch in `main` um (auch falls bereits ein Branch namens `main` existiert).
+* **Hinweis zu `git branch origin main`:** Dieser Befehl erzeugt hingegen einen **lokalen Branch** namens `origin`, der auf denselben Commit wie `main` zeigt. Das ist in der Regel nicht gewünscht, da `origin` als Remote-Name dient.
+* **`git push -u origin main`:** Überträgt lokale Commits des Branches `main` an das Remote `origin` (dort in den Branch `main`). Die Option `-u` (`--set-upstream`) verknüpft den lokalen Branch `main` dauerhaft mit dem Remote-Tracking-Branch `origin/main`, sodass künftig `git push` ohne Angabe von Remote und Branch ausreicht.
+
+```bash
+git branch -M main
+git push -u origin main
+
+```
+
+---
+
+## 4. `git pull`
+
+Lädt Änderungen aus einem Remote-Repository herunter und integriert sie direkt in den aktuell ausgecheckten lokalen Branch.
+
+* **Funktionsweise:** `git pull` kombiniert zwei Schritte:
+1. `git fetch`: Lädt neue Commits, Branches und Referenzen vom Remote-Repository herunter, ohne den lokalen Arbeitsbereich oder den aktuellen Branch direkt zu verändern.
+2. Integration (`merge` standardmäßig, alternativ `rebase`): Führt die heruntergeladenen Änderungen des verknüpften Upstream-Branches in den aktuellen lokalen Branch zusammen.
 
 
-## git remote -v
-URL nachträglich ändern: Wenn die Adresse falsch ist oder du von HTTPS auf SSH wechseln möchtest:
+* **Voraussetzung:** Für den aktuellen Branch muss ein Upstream-Branch konfiguriert sein (z. B. durch `git push -u origin main`). Alternativ lassen sich Remote und Branch explizit angeben:
 
-## git remote set-url origin <neue-URL>
+```bash
+git pull origin main
 
-### Mögliche Fehlermeldung
-error: No such remote 'origin': Es existiert kein Remote mit dem Namen origin. Mit git remote siehst du, ob anders benannte Remotes vorhanden sind, oder du legst origin mit git remote add origin <URL> neu an.
+```
 
+* **Wichtige Varianten:**
+* `git pull --rebase`: Wendet eigene lokale Commits auf Basis der geholten Remote-Commits erneut an (`rebase`), anstatt einen Merge-Commit zu erzeugen.
+* `git pull --ff-only`: Führt das Zusammenführen nur dann aus, wenn ein *Fast-Forward* möglich ist (kein divergierender Verlauf); schlägt bei Konflikten oder parallelen Commits ohne Merge ab.
+
+
+
+---
+
+## Zusammenfassung der Rollen
+
+| Befehl | Hauptfunktion | Verändert Remote-Daten? |
+| --- | --- | --- |
+| `git remote add origin <URL>` | Legt das Remote `origin` lokal an | Nein |
+| `git remote get-url origin` | Zeigt die URL von `origin` an | Nein |
+| `git branch -M main` | Benennt den lokalen Branch in `main` um | Nein |
+| `git push -u origin main` | Lädt `main` auf `origin` hoch und setzt Upstream | Ja (schreibt auf Remote) |
+| `git pull` | Holt Remote-Änderungen und integriert sie lokal | Nein (liest nur vom Remote) |
+
+```
+
+```
